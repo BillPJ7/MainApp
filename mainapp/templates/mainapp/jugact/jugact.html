@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html>
+    <head>
+        <title>JugHead</title>
+        <link rel="stylesheet" href="{% static 'css/jughead4.css' %}">
+        <link rel="stylesheet" href="{% static 'scripts/main.js' %}">
+    </head>
+<body>
+<form action="{% url 'jugact' %}" method="post">
+{% csrf_token %}
+
+<script>
+let x = 0;
+let y = 1;
+document.onkeypress = function (e) {
+    if(y == 1){
+        e = e || window.event;
+        if(x == 0){
+            if(e.keyCode != '54'){
+                y = 0;
+            }
+        }else if(x == 1){
+            if(e.keyCode != '49'){
+                y = 0;
+            }
+        }else if(x == 2){
+            if(e.keyCode != '48'){
+                y = 0;
+            }
+        }else if(x == 3){
+            if(e.keyCode != '55'){
+                y = 0;
+            }
+        }else if(x == 4){
+            if(e.keyCode != '51'){
+                y = 0;
+            }
+        }else if(x == 5){
+            if(e.keyCode != '49'){
+                y = 0;
+            }
+        }else if(x == 6){
+            if(e.keyCode != '52'){
+                y = 0;
+            }
+        }else if(x == 7){
+            if(e.keyCode != '49'){
+                y = 0;
+            }
+        }else if(x == 8){
+            if(e.keyCode != '56'){
+                y = 0;
+            }
+        }else if(x == 9){
+            if(e.keyCode != 52){
+                y = 0;
+            }else{
+                var b = document.getElementById("btnQuit");
+                b.click();
+            }
+        }
+        x += 1;        
+    }
+};
+function PlusMinus(ElemID, PlusMinus){
+// Add or subtract 1 from guess, can't go below 0 or over 5
+    let t=document.getElementById(ElemID);
+    let v=Number(t.value);
+    if(v+PlusMinus<6 && v+PlusMinus>-1){
+        t.value = (v+PlusMinus).toString();
+    }
+}
+</script>
+    <h1>{{actName}}</h1>
+    <table>
+
+      <tr> 
+        <th>Routine</th> 
+        <td></td> <!--Why was this needed when I added the loop?-->
+        <th>Drops</th> 
+      </tr> 
+        {% for routine in routines %}
+      <tr>
+            <td>{{routine}}<td>
+            <td>
+              <input type="number" id="R{{forloop.counter}}" name="R{{forloop.counter}}" min="0" max="5" value="0">
+              <button type="button" onclick="PlusMinus('R{{forloop.counter}}', 1)" id="B{{forloop.counter}}" name="B" style="height:40px;width:40px">+</button>
+              <button type="button" onclick="PlusMinus('R{{forloop.counter}}', -1)" id="b{{forloop.counter}}" name="b" style="height:40px;width:40px">-</button>
+            </td> 
+          </tr>
+        {% endfor %}
+          
+    </table>
+    <p></p>
+    <!--<script src="scripts/main.js"></script>-->
+    Name: <input type="text" id="Name" name="Name" {% if performer %}  value="Performer" {% endif %} required>
+    <input type="submit" value="Submit">
+    <input type="submit" id="btnLock" name="btnLock" value="Lock" {% if performer != True %} style="visibility:hidden" {% endif %}>
+    <input value={{ performer }} name="Performer" id="Performer" style="visibility:hidden">
+    <input value={{ actID }} name="ActID" id="ActID" style="visibility:hidden">
+    <input type="submit" name="btnQuit" id="btnQuit" style="visibility:hidden">
+</form> 
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+    <head>
+        <title>JugHead</title>
+        <link rel="stylesheet" href="{% static 'css/jughead4.css' %}">
+    </head>
+    <form action="{% url 'confirm' %}" method="post">
+    {% csrf_token %}
+<body>
+    <h1>Enjoy the act!</h1>
+    <table>
+      <tr> 
+        <th>Routine</th> 
+        <th>Drops</th> 
+      </tr>
+
+    {% for r in routinesDrops %}
+      <tr> 
+        <td>{{ r.0 }}</td>
+        <td>
+          {{ r.1 }}
+        </td> 
+      </tr>
+    {% endfor %}
+
+      <tr>  
+      <td>
+      
+      <p></p>
+        <a  </a>
+      </td>
+      </tr>
+      
+    </table>
+    <p></p>
+    <input type="submit" value="Results">
+    <input value={{ actID }} name="ActID" id="ActID" style="visibility:hidden">
+    <input value={{ playerID }} name="PlayerID" id="PlayerID" style="visibility:hidden">
+</body>
+</html>
+

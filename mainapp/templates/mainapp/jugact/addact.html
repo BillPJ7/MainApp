@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+    <head>
+        <title>JugHead</title>
+        <!--<link rel="stylesheet" href="{% static 'css/jughead4.css' %}">-->
+    </head>
+    <form action="{% url 'addact' %}" method="post">
+    {% csrf_token %}
+<script>
+
+</script>
+<h1>Add act</h1>
+<body>
+    <table>
+    <tr><td><label>Act name:</label></td>
+    <td><input type="text" tabindex="0" id="Name" name="Name" required></td>
+    </tr>
+    <tr><td><label>Routines:</label></td>
+    <td><input type="text" id="R1" name="R1" required></td>
+    </tr>
+    <tr><td><input type="submit" tabindex="100" name="btnSubmit" id="btnSubmit" value="Submit"></td>
+    <td><input type="text" id="R2" name="R2"></td>
+    </tr>
+    <tr><td></td><td><input type="text" id="R3" name="R3"></td>
+    </tr>
+    <tr><td></td><td><input type="text" id="R4" name="R4"></td>
+    </tr>
+    <tr><td></td><td><input type="text" id="R5" name="R5"></td>
+    </tr>
+    <tr><td></td><td><input type="text" id="R6" name="R6"></td>
+    </tr>
+    <tr><td></td><td><input type="text" id="R7" name="R7"></td>
+    </tr>
+    <tr><td></td><td><input type="text" id="R8" name="R8"></td>
+    </tr>
+    <tr><td></td><td><input type="text" id="R9" name="R9"></td>
+    </tr>
+    <tr><td></td><td><input type="text" id="R10" name="R10"></td>
+    </tr>
+    <tr><td></td><td><input type="text" id="R11" name="R11"></td>
+    </tr>
+    <tr><td></td><td><input type="text" id="R12" name="R12"></td>
+    </tr>
+    </table>
+</body>
+</html>

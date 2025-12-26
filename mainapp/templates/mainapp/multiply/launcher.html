@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html>
+    <head>
+        <title>Multiply</title>
+        <link rel="stylesheet" href="{% static 'css/supbus2.css' %}">
+    </head>
+<body>
+<form action="{% url 'launcher' %}" method="post">
+{% csrf_token %}
+    <div id = 'container2' style="width:220px">
+    <input type="submit" id="btnLaunch" name="btnLaunch" value="Launch">
+    <input type="submit" id="btnReveal" name="btnReveal" value="Reveal">
+    <input type="submit" id="btnLock" name="btnLock" value="Lock">
+    </div>
+</form>
+
+</body>
+</html>

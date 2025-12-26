@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+
+<html>
+
+    <form action="{% url 'android' %}" method="post">
+    {% csrf_token %}
+        <h1>Welcome to Android apps</h1>
+        <button type="submit" name="btnGuitar" id="btnGuitar">Guitar Composer</button>
+        <button type="submit" name="btnBoxInventory" id="btnBoxInventory">Box Inventory</button>
+        <button type="submit" name="btnMultiply" id="btnMultiply">Multiply Quiz</button>
+        <button type="submit" name="btnMandarin" id="btnMandarin">Mandarin Beginner</button>
+        <button type="submit" name="btnMandarinBig" id="btnMandarinBig">Mandarin More</button>
+    </form> 
+
+</html>

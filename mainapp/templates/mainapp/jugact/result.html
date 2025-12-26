@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+{% load static %}
+<html height: 100%>
+    <head>
+        <title>JugHead</title>
+        <link rel="stylesheet" href="{% static 'css/jughead4.css' %}">
+    </head>
+<body>
+<form action="{% url 'result' %}" method="post">
+{% csrf_token %}
+<!--[(Name, Off, [(Routine, Winner, You, Actual)]]]-->
+{% for w in winners %}
+<h1>Winner: {{ w.0 }} </h1>
+    <table>
+      <tr> 
+        <th>Routine</th> 
+        <th>{{ w.0 }} ({{ w.1 }} off)</th> 
+        <th>You ({{ w.2 }} off)</th> 
+        <th>Actual</th> 
+      </tr>
+
+    {% for r in w.3 %}
+      <tr> 
+        <td>{{ r.0 }}</td> 
+        <td>
+          {{ r.1 }}
+        </td>
+        <td>
+          {{ r.2 }}
+        </td> 
+        <td>
+          {{ r.3 }}
+        </td>
+      </tr> 
+    {% endfor %} 
+    <p></p>
+    {% endfor %}
+    </table>
+    <input type="submit" value="Quit"{% if performer != True %} style="visibility:hidden" {% endif %}>
+</form> 
+</body>
+</html>

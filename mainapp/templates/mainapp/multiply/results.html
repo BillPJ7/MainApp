@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html>
+    <head>
+        <title>Multiply</title>
+        <link rel="stylesheet" href="{% static 'css/supbus2.css' %}">
+    </head>
+<body>
+<form action="{% url 'results' %}" method="post">
+{% csrf_token %}
+<div id = 'container2' style="width:180px">
+    {% for w in winnersYou.0 %}
+ <table>
+    <tr>
+        <label style="font-size:14px;">Winner: {{ w.0 }}</label>
+    </tr>
+    <tr>
+        <td><label style="font-size:14px;">{{ w.1 }} wrong &nbsp;</label></td><td><label style="font-size:14px;">{{ w.2 }} seconds</label></td>
+    </tr>
+</table>
+    {% endfor %}
+
+<table>
+    <tr>
+        <label style="font-size:14px;">You: </label>
+    </tr>
+    <tr>
+        <td><label style="font-size:14px;">{{ winnersYou.1 }} wrong &nbsp;</label></td><td><label style="font-size:14px;">{{ winnersYou.2 }} seconds</label></td>
+    </tr>
+</table>
+</div">
+</form>
+</body>
+</html>

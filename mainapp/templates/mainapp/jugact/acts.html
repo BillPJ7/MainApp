@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+    <head>
+        <title>JugHead</title>
+        <!--<link rel="stylesheet" href="{% static 'css/jughead4.css' %}">-->
+    </head>
+    <form action="{% url 'acts' %}" method="post">
+    {% csrf_token %}
+<script>
+
+</script>
+<h1>Acts</h1>
+<body>
+    <table>
+    <tr>
+    <td>
+    <label>Select act</label>
+    </td>
+    </tr>
+    <tr>
+    <td>
+    <select name="Act" id="Act">
+        {% for a in acts %}
+            <option value={{ a.0 }}>{{ a.1 }}</option>
+        {% endfor %}
+    </select>
+    </td>
+    </tr>
+    <tr>
+    <td>
+    <input type="submit" name="btnSubmit" id="btnSubmit" value="Submit">
+    </td>
+    <td>
+    <input type="submit" name="btnPreview" id="btnPreview" value="Preview">
+    </td>
+    <td>
+    <input type="submit" name="btnAddAct" id="btnAddAct" value="Add act">
+    </td>
+    <td>
+    <input type="submit" name="btnEditAct" id="btnEditAct" value="Edit act">
+    </td>
+    <td>
+    <input type="submit" name="btnPhoto" id="btnPhoto" value="Photo">
+    </td>
+    </tr>
+    </table>
+</body>
+</html>

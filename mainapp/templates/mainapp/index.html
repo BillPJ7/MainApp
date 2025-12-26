@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+    <head>
+        <title>Main app</title>
+        <link rel="stylesheet" href="{% static 'css/supbus2.css' %}">
+    </head>
+<form action="{% url 'index' %}" method="post" id="theForm">
+    {% csrf_token %}
+    <body onload="init()">
+    </body>
+    <input name="ReturnInfo" id="ReturnInfo" style="display:none">
+</form>
+<script>
+    function init(){
+        let dMain = document.createElement("div");
+        dMain.id = 'container2';
+        let table = document.createElement('table');
+        table = multiply(table);
+        table = songqueue(table);
+        table = jugact(table);
+        table = android(table);
+        dMain.appendChild(table);
+        document.body.appendChild(dMain);
+    }
+    function multiply(table){
+        let div = document.createElement("div");
+        div = button(div, 'Multiply', '0px', ClickMultiply);
+        return row(table, div);
+    }
+    function songqueue(table){
+        let div = document.createElement("div");
+        div = button(div, 'Song queue', '0px', ClickSongQueue);
+        return row(table, div);
+    }
+    function jugact(table){
+        let div = document.createElement("div");
+        div = button(div, 'Juggling act', '0px', ClickJugAct);
+        return row(table, div);
+    }
+    function android(table){
+        let div = document.createElement("div");
+        div = button(div, 'Adroid apps', '0px', ClickAndroid);
+        return row(table, div);
+    }
+    function button(div, bText, left, funct){
+        let b = document.createElement('input');
+        b.type = "button";
+        b.value = bText;
+        b.style.marginLeft = left;
+        b.addEventListener('click', function(event){
+            funct();
+        });
+        div.appendChild(b);
+        return div;  
+    }
+    function row(table, div){
+        let tr = document.createElement('tr');
+        let td = document.createElement('td');
+        td.appendChild(div);
+        tr.appendChild(td);
+        table.appendChild(tr);
+        return table;
+    }
+    function ClickMultiply(){
+        submit('multiply');
+    }
+    function ClickSongQueue(){
+        submit('songqueue');
+    }
+    function ClickJugAct(){
+        submit('jugact');
+    }
+    function ClickAndroid(){
+        submit('android');
+    }
+    function submit(launch){
+        document.getElementById('ReturnInfo').value = launch;
+        document.getElementById('theForm').submit();
+    }
+    
+</script>
+
+
+
+</html>

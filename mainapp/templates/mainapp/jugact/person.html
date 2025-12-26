@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+  {% load bootstrap5 %}
+  {% bootstrap_css %}
+  {% bootstrap_javascript %}
+
+{% block content %}  
+
+<video id="video" width="640" height="480" autoplay></video>
+<button id="snap">Snap Photo</button>
+<button type="button" onclick="uploadCamera()">Submit</button>
+
+<canvas id="canvas" name="canvas" width="640" height="480"></canvas>
+
+        <div class="container">
+
+          <!--Simple Form-->
+          <h2 class="my-4">Add a new movie poster</h2>
+          <form action="{% url 'person' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+<script>            
+// Grab elements, create settings, etc.
+var video = document.getElementById('video');
+// Elements for taking the snapshot
+var canvas = document.getElementById('canvas');
+//var context = canvas.getContext('2d');
+var video = document.getElementById('video');
+
+// Trigger photo take
+document.getElementById("snap").addEventListener("click", function() {
+    canvas.getContext('2d').drawImage(video, 0, 0, 640, 480);
+    let image_data_url = canvas.toDataURL('image/jpeg');
+    alert(image_data_url);
+    document.getElementById("dataURL").value=image_data_url;
+});
+// Get access to the camera!
+if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    // Not adding `{ audio: true }` since we only want video now
+    navigator.mediaDevices.getUserMedia({ video: true }).then(function(stream) {
+        //video.src = window.URL.createObjectURL(stream);
+        video.srcObject = stream;
+        video.play();
+    });
+} 
+function uploadCamera(){
+    try{
+    var b = document.getElementById("btnCamera");
+    b.click();
+    }catch(e){
+    alert(e.message);
+    }
+}
+</script>       
+                <input type="file" name="upload" accept="image/*">
+                <br>
+                <button type="submit">Submit</button>
+                <input name="dataURL" id="dataURL" style="visibility:hidden">
+                <input type="submit" name="btnCamera" id="btnCamera" style="visibility:hidden">
+          </form>
+
+          <!--See Image Uploaded-->
+          <h2 class="my-4">Movie Poster</h2>
+          <div class="row">
+            {% if file_url %}
+            <div class="col-lg-4 col-md-6 col-sm-12 pb-4">
+              <img src="{{ file_url }}" class="img-fluid">
+              <br>
+              <a class="btn btn-dark my-4" href="/">Return to Homepage</a>
+            {% else %}
+            <p>No movies posters added.</p>
+            {% endif %}
+          </div>
+
+        </div>
+
+
+{% endblock %}
